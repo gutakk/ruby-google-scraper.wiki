@@ -102,3 +102,61 @@
       "error_description": "You are not authorized to revoke this token"
     }
     ```
+
+***
+
+## Fetch keywords
+- Method: `GET`
+- URL: `/api/v1/keywords`
+- Header: `Authorization: Bearer <access_token>`
+- Example Possible Response
+  - 200 OK (keywords are ascending ordered)
+    ```js
+    [
+      {
+        "id": 4,
+        "user_id": 2,
+        "keyword": "Cristiano Ronaldo",
+        "created_at": "2020-10-29T11:26:20.942Z",
+        "updated_at": "2020-10-29T11:26:22.310Z",
+        "status": "completed",
+        "top_pos_adwords": 0,
+        "adwords": 0,
+        "non_adwords": 9,
+        "links": 127,
+        "html_code": <google_html_code>
+        "top_pos_adword_links": [],
+        "non_adword_links": [
+          "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+          "https://www.instagram.com/cristiano/?hl=th"
+        ],
+        "failed_reason": null
+      },
+      {
+        "id": 2,
+        "user_id": 2,
+        "keyword": "Eden Hazard",
+        "created_at": "2020-10-29T11:26:20.942Z",
+        "updated_at": "2020-10-29T11:26:22.027Z",
+        "status": "completed",
+        "top_pos_adwords": 0,
+        "adwords": 0,
+        "non_adwords": 2,
+        "links": 128,
+        "html_code": <google_html_code>
+        "top_pos_adword_links": [],
+        "non_adword_links": [
+          "https://en.wikipedia.org/wiki/Eden_Hazard",
+          "https://www.instagram.com/hazardeden_10/?hl=th"
+        ],
+        "failed_reason": null
+      }
+    ]
+    ```
+  - 401 Unauthorized
+    ```js
+    {
+      "messages": "The client is not authorized to perform this request using this method.",
+      "reasons": <reasons_string>
+    }
+    ```
