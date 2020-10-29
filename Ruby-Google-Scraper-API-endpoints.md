@@ -12,7 +12,7 @@
     "password_confirmation": <password_confirmation>
   }
   ```
-- Possible Response
+- Example Possible Response
   - 201 Created
     ```js
     {
@@ -29,7 +29,9 @@
     ```js
     {
       "messages": "Account was unsuccessfully created",
-      "reasons": [<list_of_reasons>]
+      "reasons": [
+        "Username has already been taken"
+      ]
     }
     ```
 
@@ -39,17 +41,26 @@
 - Method: `POST`
 - URL: `/oauth/token`
 - Header: `Content-Type: application/json`
-- Body:
+- Body (user credentials):
   ```js
   {
       "client_id": <client_id>,
       "client_secret": <client_secret>,
+      "grant_type": "password",
       "username": <username>,
-      "password": <password>,
-      "grant_type": "password"
+      "password": <password>
   }
   ```
-- Possible Response
+- Body (refresh token):
+  ```js
+  {
+      "client_id": <client_id>,
+      "grant_type": "refresh_token",
+      "client_secret": <client_secret>,
+      "refresh_token": <refresh_token>
+  }
+  ```
+- Example Possible Response
   - 200 OK
     ```js
     {
@@ -63,7 +74,31 @@
   - 401 Unauthorized
     ```js
     {
-      "error": <error_type_string>,
+      "error": "invalid_client",
       "error_description": "Client authentication failed due to unknown client, no client authentication included, or unsupported authentication method."
+    }
+    ```
+
+***
+
+## Sign out (Revoke access token)
+- Method: `POST`
+- URL: `/oauth/revoke`
+- Header: `Content-Type: application/json`
+- Body:
+  ```js
+  {
+    "client_id": <client_id>,
+    "client_secret": <client_secret>,
+    "token": <access_token>
+  }
+  ```
+- Example Possible Response
+  - 200 OK
+  - 403 Forbidden
+    ```js
+    {
+      "error": "unauthorized_client",
+      "error_description": "You are not authorized to revoke this token"
     }
     ```
