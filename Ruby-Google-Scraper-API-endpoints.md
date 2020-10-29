@@ -160,3 +160,8 @@
       "reasons": <reasons_string>
     }
     ```
+- Response Explanation
+  - Status
+    - `in_queue`: Keyword is in the job queue
+    - `completed`: Scrap from google successfully
+    - `failed`: Scrap from google unsuccessfully
