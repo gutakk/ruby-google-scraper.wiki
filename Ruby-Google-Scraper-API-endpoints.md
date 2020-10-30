@@ -47,7 +47,7 @@ Content-Type: application/vnd.api+json
 ## Sign in (Request for access token)
 ```http
 # User credentials
-POST /oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=password&username=nimblehq&password=123456
+POST /api/v1/oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=password&username=nimblehq&password=123456
 
 # Header
 Content-Type: application/vnd.api+json
@@ -55,7 +55,7 @@ Content-Type: application/vnd.api+json
 
 ```http
 # Refresh token
-POST /oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=refresh_token&refresh_token={{refresh_token}}
+POST /api/v1/oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=refresh_token&refresh_token={{refresh_token}}
 
 # Header
 Content-Type: application/vnd.api+json
@@ -98,7 +98,7 @@ Content-Type: application/vnd.api+json
 
 ## Sign out (Revoke access token)
 ```http
-POST /oauth/revoke?client_id={{client_id}}&client_secret={{client_secret}}&token={{access_token}}
+POST /api/v1/oauth/revoke?client_id={{client_id}}&client_secret={{client_secret}}&token={{access_token}}
 
 # Header
 Content-Type: application/vnd.api+json
@@ -115,8 +115,12 @@ Content-Type: application/vnd.api+json
 403 Forbidden
 
 {
-    "error": "unauthorized_client",
-    "error_description": "You are not authorized to revoke this token"
+    "errors": [
+        {
+            "detail": "You are not authorized to revoke this token",
+            "code": "unauthorized_client"
+        }
+    ]
 }
 ```
 
