@@ -175,7 +175,6 @@
 - Example Possible Response
   - 200 OK
     ```js
-    ```js
     {
       "id": 4,
       "user_id": 2,
