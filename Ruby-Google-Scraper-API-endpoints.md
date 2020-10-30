@@ -209,6 +209,7 @@
 - Method: `POST`
 - URL: `/api/v1/keywords`
 - Header: `Authorization: Bearer <access_token>`
+- Body: `form with path to your file`
 - Example Possible Response
   - 200 OK
     ```js
