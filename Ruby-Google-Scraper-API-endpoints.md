@@ -1,226 +1,333 @@
 # Available APIs on Ruby Google Scraper app
+We're following [JSON API](https://jsonapi.org/) specification.
 
 ## Sign up
-- Method: `POST`
-- URL: `/api/v1/users`
-- Header: `Content-Type: application/json`
-- Body:
-  ```js
-  {
-    "username": <username>,
-    "password": <password>,
-    "password_confirmation": <password_confirmation>
-  }
-  ```
-- Example Possible Response
-  - 201 Created
-    ```js
-    {
-      "messages": "Account was successfully created",
-      "data": {
-        "id": 1,
-        "username": "test",
-        "created_at": "2020-10-29T09:50:14.407Z",
-        "updated_at": "2020-10-29T09:50:14.407Z"
-      }
+```http
+POST /api/v1/users?username=nimblehq&password=123456&password_confirmation=123456
+
+# Header
+Content-Type: application/vnd.api+json
+```
+
+#### Possible response example
+
+```http
+201 Created
+
+{
+    "data": {
+        "id": "1",
+        "type": "user",
+        "attributes": {
+            "username": "nimblehq"
+        },
+        "relationships": {
+            "keywords": {
+                "data": []
+            }
+        }
     }
-    ```
-  - 400 Bad Request
-    ```js
-    {
-      "messages": "Account was unsuccessfully created",
-      "reasons": [
-        "Username has already been taken"
-      ]
-    }
-    ```
+}
+```
+
+```http
+400 Bad Request
+
+{
+    "errors": [
+        {
+            "detail": "Username has already been taken"
+        }
+    ]
+}
+```
 
 ***
 
 ## Sign in (Request for access token)
-- Method: `POST`
-- URL: `/oauth/token`
-- Header: `Content-Type: application/json`
-- Body (user credentials):
-  ```js
-  {
-      "client_id": <client_id>,
-      "client_secret": <client_secret>,
-      "grant_type": "password",
-      "username": <username>,
-      "password": <password>
-  }
-  ```
-- Body (refresh token):
-  ```js
-  {
-      "client_id": <client_id>,
-      "grant_type": "refresh_token",
-      "client_secret": <client_secret>,
-      "refresh_token": <refresh_token>
-  }
-  ```
-- Example Possible Response
-  - 200 OK
-    ```js
-    {
-      "access_token": "eR_syrLgxcW6uoTEoQdadiu87KH2Wnpudpd2pXYN7Rg",
-      "token_type": "Bearer",
-      "expires_in": 7200,
-      "refresh_token": "RGtoZRsbX3Npz_1ABHxAoM_yrInUsMdnWUH5_orI6SA",
-      "created_at": 1603969435
+```http
+# User credentials
+POST /oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=password&username=nimblehq&password=123456
+
+# Header
+Content-Type: application/vnd.api+json
+```
+
+```http
+# Refresh token
+POST /oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=refresh_token&refresh_token={{refresh_token}}
+
+# Header
+Content-Type: application/vnd.api+json
+```
+
+#### Possible response example
+```http
+200 OK
+
+{
+      "data": {
+        "id": 1,
+        "type": "token",
+        "attributes": {
+            "access_token": "55aJ5pX1vZVOeARckX5nqCe6ug0TUNI2EyFmMRP08o8",
+            "token_type": "Bearer",
+            "expires_in": 7200,
+            "refresh_token": "aJFt_XmSxOOC8GUycn5QYpvQkDXo5CDh6FaATThsKXs",
+            "created_at": 1604031734
+        }
+      }
     }
-    ```
-  - 401 Unauthorized
-    ```js
-    {
-      "error": "invalid_client",
-      "error_description": "Client authentication failed due to unknown client, no client authentication included, or unsupported authentication method."
-    }
-    ```
+```
+
+```http
+401 Unauthorized
+
+{
+    "errors": [
+        {
+            "source": "Doorkeeper::OAuth::Error",
+            "detail": "Client authentication failed due to unknown client, no client authentication included, or unsupported authentication method.",
+            "code": "invalid_client"
+        }
+    ]
+}
+```
 
 ***
 
 ## Sign out (Revoke access token)
-- Method: `POST`
-- URL: `/oauth/revoke`
-- Header: `Content-Type: application/json`
-- Body:
-  ```js
-  {
-    "client_id": <client_id>,
-    "client_secret": <client_secret>,
-    "token": <access_token>
-  }
-  ```
-- Example Possible Response
-  - 200 OK
-  - 403 Forbidden
-    ```js
-    {
-      "error": "unauthorized_client",
-      "error_description": "You are not authorized to revoke this token"
-    }
-    ```
+```http
+POST /oauth/revoke?client_id={{client_id}}&client_secret={{client_secret}}&token={{access_token}}
+
+# Header
+Content-Type: application/vnd.api+json
+```
+
+#### Possible response example
+```http
+200 OK
+
+{}
+```
+
+```http
+403 Forbidden
+
+{
+    "error": "unauthorized_client",
+    "error_description": "You are not authorized to revoke this token"
+}
+```
 
 ***
 
 ## Fetch keywords
-- Method: `GET`
-- URL: `/api/v1/keywords`
-- Header: `Authorization: Bearer <access_token>`
-- Example Possible Response
-  - 200 OK (keywords are ascending ordered)
-    ```js
-    [
-      {
-        "id": 4,
-        "user_id": 2,
-        "keyword": "Cristiano Ronaldo",
-        "created_at": "2020-10-29T11:26:20.942Z",
-        "updated_at": "2020-10-29T11:26:22.310Z",
-        "status": "completed",
-        "top_pos_adwords": 0,
-        "adwords": 0,
-        "non_adwords": 9,
-        "links": 127,
-        "html_code": <google_html_code>,
-        "top_pos_adword_links": [],
-        "non_adword_links": [
-          "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
-          "https://www.instagram.com/cristiano/?hl=th"
-        ],
-        "failed_reason": null
-      },
-      {
-        "id": 2,
-        "user_id": 2,
-        "keyword": "Eden Hazard",
-        "created_at": "2020-10-29T11:26:20.942Z",
-        "updated_at": "2020-10-29T11:26:22.027Z",
-        "status": "completed",
-        "top_pos_adwords": 0,
-        "adwords": 0,
-        "non_adwords": 2,
-        "links": 128,
-        "html_code": <google_html_code>
-        "top_pos_adword_links": [],
-        "non_adword_links": [
-          "https://en.wikipedia.org/wiki/Eden_Hazard",
-          "https://www.instagram.com/hazardeden_10/?hl=th"
-        ],
-        "failed_reason": null
-      }
-    ]
-    ```
-  - 401 Unauthorized
-    ```js
+```http
+GET /api/v1/keywords
+
+# Header
+Authorization: Bearer {{access_token}}
+Content-Type: application/vnd.api+json
+```
+
+#### Possible response example
+```http
+200 OK
+# Keywords are ascending ordered by keyword
+
+{
+  "data": [
     {
-      "messages": "The client is not authorized to perform this request using this method.",
-      "reasons": <reasons_string>
+        "id": "3",
+        "type": "keyword",
+        "attributes": {
+            "keyword": "Cristiano Ronaldo",
+            "status": "completed",
+            "top_pos_adwords": 0,
+            "adwords": 0,
+            "non_adwords": 2,
+            "links": 126,
+            "html_code": "<!DOCTYPE...",
+            "top_pos_adword_links": [],
+            "non_adword_links": [
+                "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+                "https://www.instagram.com/cristiano/?hl=th"
+            ],
+            "failed_reason": null
+        },
+        "relationships": {
+            "user": {
+                "data": {
+                    "id": "1",
+                    "type": "user"
+                }
+            }
+        }
+    },
+    {
+        "id": "1",
+        "type": "keyword",
+        "attributes": {
+            "keyword": "Eden Hazard",
+            "status": "completed",
+            "top_pos_adwords": 0,
+            "adwords": 0,
+            "non_adwords": 9,
+            "links": 122,
+            "html_code": "<!DOCTYPE...",
+            "top_pos_adword_links": [],
+            "non_adword_links": [
+                "https://en.wikipedia.org/wiki/Eden_Hazard",
+                "https://www.instagram.com/hazardeden_10/?hl=th"
+            ],
+            "failed_reason": null
+        },
+        "relationships": {
+            "user": {
+                "data": {
+                    "id": "1",
+                    "type": "user"
+                }
+            }
+        }
     }
-    ```
-- Response Explanation
-  - Status
-    - `in_queue`: Keyword is in the job queue
-    - `completed`: Scrap from google successfully
-    - `failed`: Scrap from google unsuccessfully
+  ]
+}
+```
+
+```http
+401 Unauthorized
+
+{
+    "errors": [
+        {
+            "source": "unauthorized",
+            "detail": "The access token is invalid",
+            "code": "invalid_token"
+        }
+    ]
+}
+```
+
+#### Response Explanation
+- Status
+  - `in_queue`: Keyword is in the job queue
+  - `completed`: Scrap from google successfully
+  - `failed`: Scrap from google unsuccessfully
 
 ***
 
 ## Fetch keyword scraping result
-- Method: `GET`
-- URL: `/api/v1/keywords/<keyword_id>`
-- Header: `Authorization: Bearer <access_token>`
-- Example Possible Response
-  - 200 OK
-    ```js
-    {
-      "id": 4,
-      "user_id": 2,
-      "keyword": "Cristiano Ronaldo",
-      "created_at": "2020-10-29T11:26:20.942Z",
-      "updated_at": "2020-10-29T11:26:22.310Z",
-      "status": "completed",
-      "top_pos_adwords": 0,
-      "adwords": 0,
-      "non_adwords": 9,
-      "links": 127,
-      "html_code": <google_html_code>,
-      "top_pos_adword_links": [],
+```http
+GET /api/v1/keywords/{{keyword_id}}
+
+# Header
+Authorization: Bearer {{access_token}}
+Content-Type: application/vnd.api+json
+```
+
+#### Possible response example
+```http
+200 OK
+
+{
+  "data": {
+    "id": "1",
+    "type": "keyword",
+    "attributes": {
+        "keyword": "Eden Hazard",
+        "status": "completed",
+        "top_pos_adwords": 0,
+        "adwords": 0,
+        "non_adwords": 9,
+        "links": 122,
+        "html_code": "<!DOCTYPE...",
+        "top_pos_adword_links": [],
         "non_adword_links": [
-          "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
-          "https://www.instagram.com/cristiano/?hl=th"
+            "https://th.wikipedia.org/wiki/%E0%B9%80%E0%B8%AD%E0%B9%81%E0%B8%94%E0%B8%99_%E0%B8%AD%E0%B8%B2%E0%B8%8B%E0%B8%B2%E0%B8%A3%E0%B9%8C",
+            "https://en.wikipedia.org/wiki/Eden_Hazard",
+            "https://www.transfermarkt.com/eden-hazard/profil/spieler/50202",
+            "https://www.instagram.com/hazardeden_10/?hl=th",
+            "https://www.pinterest.com/poon_tbsbabor/eden-hazard/",
+            "https://www.pinterest.com/mayurespu/eden-hazard/",
+            "https://sites.google.com/site/chelseaionbulecom/ede",
+            "https://twitter.com/hazardeden10",
+            "https://th-th.facebook.com/edenhazard/"
         ],
-      "failed_reason": null
+        "failed_reason": null
+    },
+    "relationships": {
+        "user": {
+            "data": {
+                "id": "1",
+                "type": "user"
+            }
+        }
     }
-    ```
-  - 401 Unauthorized
-    ```js
-    {
-      "messages": "The client is not authorized to perform this request using this method.",
-      "reasons": <reasons_string>
-    }
-    ```
+  }
+}
+```
+
+```http
+401 Unauthorized
+
+{
+    "errors": [
+        {
+            "source": "unauthorized",
+            "detail": "The access token is invalid",
+            "code": "invalid_token"
+        }
+    ]
+}
+```
 
 ***
 
 ## Upload CSV File
-- Method: `POST`
-- URL: `/api/v1/keywords`
-- Header: `Authorization: Bearer <access_token>`
-- Body: `form with path to your file`
-- Example Possible Response
-  - 200 OK
-    ```js
-    {
-      "messages": "CSV uploaded successfully"
-    }
-    ```
-  - 400 Bad Request
-    ```js
-    {
-      "messages": "CSV uploaded unsuccessfully",
-      "reasons": <reasons_string>
-    }
-    ```
+```http
+POST /api/v1/keywords
+
+# Header
+Authorization: Bearer {{access_token}}
+Content-Type: application/vnd.api+json
+
+# Body (form)
+file={{path_to_your_file}}
+```
+
+#### Possible response example
+```http
+200 OK
+
+{
+    "messages": "CSV uploaded successfully"
+}
+```
+
+```http
+400 Bad Request
+
+{
+    "errors": [
+        {
+            "detail": "File must be CSV format"
+        }
+    ]
+}
+```
+
+```http
+401 Unauthorized
+
+{
+    "errors": [
+        {
+            "source": "unauthorized",
+            "detail": "The access token is invalid",
+            "code": "invalid_token"
+        }
+    ]
+}
+```
