@@ -197,6 +197,14 @@ Content-Type: application/vnd.api+json
 ```
 
 ```http
+200 OK
+
+{
+    "data": []
+}
+```
+
+```http
 401 Unauthorized
 
 {
@@ -278,6 +286,18 @@ Content-Type: application/vnd.api+json
             "source": "unauthorized",
             "detail": "The access token is invalid",
             "code": "invalid_token"
+        }
+    ]
+}
+```
+
+```http
+404 Not Found
+
+{
+    "errors": [
+        {
+            "detail": "Couldn't find Keyword with 'id'=32"
         }
     ]
 }
