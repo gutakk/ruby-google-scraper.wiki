@@ -202,3 +202,24 @@
       "reasons": <reasons_string>
     }
     ```
+
+***
+
+## Upload CSV File
+- Method: `POST`
+- URL: `/api/v1/keywords`
+- Header: `Authorization: Bearer <access_token>`
+- Example Possible Response
+  - 200 OK
+    ```js
+    {
+      "messages": "CSV uploaded successfully"
+    }
+    ```
+  - 400 Bad Request
+    ```js
+    {
+      "messages": "CSV uploaded unsuccessfully",
+      "reasons": <reasons_string>
+    }
+    ```
