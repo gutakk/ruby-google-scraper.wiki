@@ -124,7 +124,7 @@
         "adwords": 0,
         "non_adwords": 9,
         "links": 127,
-        "html_code": <google_html_code>
+        "html_code": <google_html_code>,
         "top_pos_adword_links": [],
         "non_adword_links": [
           "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
@@ -187,7 +187,7 @@
       "adwords": 0,
       "non_adwords": 9,
       "links": 127,
-      "html_code": <google_html_code>
+      "html_code": <google_html_code>,
       "top_pos_adword_links": [],
         "non_adword_links": [
           "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
