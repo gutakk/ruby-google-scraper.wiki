@@ -81,6 +81,20 @@ Content-Type: application/vnd.api+json
 ```
 
 ```http
+400 Bad Request
+
+{
+    "errors": [
+        {
+            "source": "Doorkeeper::OAuth::Error",
+            "detail": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.",
+            "code": "invalid_grant"
+        }
+    ]
+}
+```
+
+```http
 401 Unauthorized
 
 {
