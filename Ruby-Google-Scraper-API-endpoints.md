@@ -66,18 +66,18 @@ Content-Type: application/vnd.api+json
 200 OK
 
 {
-      "data": {
+    "data": {
         "id": 1,
         "type": "token",
         "attributes": {
-            "access_token": "55aJ5pX1vZVOeARckX5nqCe6ug0TUNI2EyFmMRP08o8",
+            "access_token": "hybTAeocW3YusPBYtn-LQ5w1w2D1fx3MdBJ6Wmb5HyU",
             "token_type": "Bearer",
             "expires_in": 7200,
-            "refresh_token": "aJFt_XmSxOOC8GUycn5QYpvQkDXo5CDh6FaATThsKXs",
-            "created_at": 1604031734
+            "refresh_token": "WUQONLDiCy0iiLW3nxR0EZdsxmTHRJw3CUWjCLjB1VU",
+            "created_at": 1604049023
         }
-      }
     }
+}
 ```
 
 ```http
