@@ -124,7 +124,7 @@ Content-Type: application/vnd.api+json
 
 ## Fetch keywords (limit 25 keywords)
 ```http
-# Default as page 1
+# Default page is 1
 GET /api/v1/keywords
 
 # Header
