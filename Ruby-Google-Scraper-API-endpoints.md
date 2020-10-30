@@ -122,9 +122,28 @@ Content-Type: application/vnd.api+json
 
 ***
 
-## Fetch keywords
+## Fetch keywords (limit 25 keywords)
 ```http
+# Default as page 1
 GET /api/v1/keywords
+
+# Header
+Authorization: Bearer {{access_token}}
+Content-Type: application/vnd.api+json
+```
+
+```http
+# Specific page
+GET /api/v1/keywords?page={{page}}
+
+# Header
+Authorization: Bearer {{access_token}}
+Content-Type: application/vnd.api+json
+```
+
+```http
+# Search keyword
+GET /api/v1/keywords?search=Cristiano
 
 # Header
 Authorization: Bearer {{access_token}}
