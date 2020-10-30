@@ -319,11 +319,7 @@ file={{path_to_your_file}}
 
 #### Possible response example
 ```http
-200 OK
-
-{
-    "messages": "CSV uploaded successfully"
-}
+204 No Content
 ```
 
 ```http
