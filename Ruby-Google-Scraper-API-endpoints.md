@@ -4,9 +4,6 @@ We're following [JSON API](https://jsonapi.org/) specification.
 ## Sign up
 ```http
 POST /api/v1/users?username=nimblehq&password=123456&password_confirmation=123456
-
-# Header
-Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -49,16 +46,8 @@ Accept: application/vnd.api+json
 # User credentials
 POST /api/v1/oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=password&username=nimblehq&password=123456
 
-# Header
-Accept: application/vnd.api+json
-```
-
-```http
 # Refresh token
 POST /api/v1/oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=refresh_token&refresh_token={{refresh_token}}
-
-# Header
-Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -113,9 +102,6 @@ Accept: application/vnd.api+json
 ## Sign out (Revoke access token)
 ```http
 POST /api/v1/oauth/revoke?client_id={{client_id}}&client_secret={{client_secret}}&token={{access_token}}
-
-# Header
-Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -145,27 +131,14 @@ Accept: application/vnd.api+json
 # Default page is 1
 GET /api/v1/keywords
 
-# Header
-Authorization: Bearer {{access_token}}
-Accept: application/vnd.api+json
-```
-
-```http
 # Specific page
-GET /api/v1/keywords?page={{page}}
+GET /api/v1/keywords?page=2
 
-# Header
-Authorization: Bearer {{access_token}}
-Accept: application/vnd.api+json
-```
-
-```http
 # Search keyword
 GET /api/v1/keywords?search=Cristiano
 
 # Header
 Authorization: Bearer {{access_token}}
-Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -269,7 +242,6 @@ GET /api/v1/keywords/{{keyword_id}}
 
 # Header
 Authorization: Bearer {{access_token}}
-Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -348,7 +320,6 @@ POST /api/v1/keywords
 
 # Header
 Authorization: Bearer {{access_token}}
-Accept: application/vnd.api+json
 
 # Body (form)
 file={{path_to_your_file}}
