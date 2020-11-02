@@ -6,7 +6,7 @@ We're following [JSON API](https://jsonapi.org/) specification.
 POST /api/v1/users?username=nimblehq&password=123456&password_confirmation=123456
 
 # Header
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -50,7 +50,7 @@ Content-Type: application/vnd.api+json
 POST /api/v1/oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=password&username=nimblehq&password=123456
 
 # Header
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 ```
 
 ```http
@@ -58,7 +58,7 @@ Content-Type: application/vnd.api+json
 POST /api/v1/oauth/token?client_id={{client_id}}&client_secret={{client_secret}}&grant_type=refresh_token&refresh_token={{refresh_token}}
 
 # Header
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -115,7 +115,7 @@ Content-Type: application/vnd.api+json
 POST /api/v1/oauth/revoke?client_id={{client_id}}&client_secret={{client_secret}}&token={{access_token}}
 
 # Header
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -147,7 +147,7 @@ GET /api/v1/keywords
 
 # Header
 Authorization: Bearer {{access_token}}
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 ```
 
 ```http
@@ -156,7 +156,7 @@ GET /api/v1/keywords?page={{page}}
 
 # Header
 Authorization: Bearer {{access_token}}
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 ```
 
 ```http
@@ -165,7 +165,7 @@ GET /api/v1/keywords?search=Cristiano
 
 # Header
 Authorization: Bearer {{access_token}}
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -269,7 +269,7 @@ GET /api/v1/keywords/{{keyword_id}}
 
 # Header
 Authorization: Bearer {{access_token}}
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 ```
 
 #### Possible response example
@@ -348,7 +348,7 @@ POST /api/v1/keywords
 
 # Header
 Authorization: Bearer {{access_token}}
-Content-Type: application/vnd.api+json
+Accept: application/vnd.api+json
 
 # Body (form)
 file={{path_to_your_file}}
